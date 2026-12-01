@@ -1,0 +1,45 @@
+<p align="center">
+  <img src="./assets/header.svg" alt="ztxv — cybersecurity student who ships browser extensions and AI tools" width="100%">
+</p>
+
+```console
+~ $ whoami
+yaseen // ztxv
+
+~ $ cat status.txt
+cybersecurity student @ george mason university   (b.a.s., 2028)
+comptia security+                                 (sy0-701)
+northern virginia
+
+~ $ cat philosophy.txt
+i start from a problem i actually have, design the thing myself,
+then direct ai coding agents to build it, and test and debug it until it meets my standard.
+```
+
+### `/builds`
+
+| | project | what it does | stack |
+|:--:|:--|:--|:--|
+| ◼ | **[better-x](https://github.com/ztxv/better-x)** · [demo](DEMO_URL_BETTER_X) | local-first chrome extension that saves posts from x into a searchable library with collections, tags, and 76 customization settings | `typescript` `react` `wxt` `indexeddb` `vitest` |
+| ◼ | **[usd-to-sol](https://github.com/ztxv/usd-to-sol-converter-extension)** · [demo](DEMO_URL_SOL) | converts visible usd prices on any page into sol without breaking the page's markup | `javascript` `chrome mv3` |
+| ◼ | **[coursecue](https://github.com/ztxv/CourseCue)** · [demo](DEMO_URL_COURSECUE) | turns syllabi into one course dashboard and flags deadlines that land on the same day | `typescript` `next.js` `react` `tailwind` |
+| ◼ | **[yt-media-converter](https://github.com/ztxv/yt-media-converter)** · [demo](DEMO_URL_YT) | local youtube → mp3/mp4 converter with live progress and a cross-platform launcher | `typescript` `next.js` `fastapi` `ffmpeg` |
+| ◼ | **[link-preview](https://github.com/ztxv/link-preview)** · [demo](DEMO_URL_LINK_PREVIEW) | paste a url and see how its preview looks in imessage, discord, x, slack, and whatsapp, plus what to fix | `typescript` |
+| ◼ | **[cloudpilled](https://github.com/ztxv/CloudPilled-v3)** · [demo](DEMO_URL_CLOUDPILLED) | study app for aws cloud practitioner (clf-c02) with lessons, practice questions, and timed mock exams | `typescript` |
+
+### `/stack`
+
+```text
+build    typescript · javascript · python · react · next.js · node · fastapi · tailwind
+ship     chrome mv3 · netlify · vercel · git
+agents   claude code · codex · vs code
+secure   wireshark · networkminer · autopsy · kali linux
+```
+
+### `/now`
+
+- shipping custom themes for **better-x**
+- finishing my b.a.s. in cybersecurity at george mason
+- open to **summer 2027 internships** in cybersecurity, it, and software
+
+<p align="center"><sub><code>prompt philosophist.</code></sub></p>
