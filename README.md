@@ -20,12 +20,12 @@ then direct ai coding agents to build it, and test and debug it until it meets m
 
 | | project | what it does | stack |
 |:--:|:--|:--|:--|
-| ◼ | **[better-x](https://github.com/ztxv/better-x)** · [demo](DEMO_URL_BETTER_X) | local-first chrome extension that saves posts from x into a searchable library with collections, tags, and 76 customization settings | `typescript` `react` `wxt` `indexeddb` `vitest` |
-| ◼ | **[usd-to-sol](https://github.com/ztxv/usd-to-sol-converter-extension)** · [demo](DEMO_URL_SOL) | converts visible usd prices on any page into sol without breaking the page's markup | `javascript` `chrome mv3` |
-| ◼ | **[coursecue](https://github.com/ztxv/CourseCue)** · [demo](DEMO_URL_COURSECUE) | turns syllabi into one course dashboard and flags deadlines that land on the same day | `typescript` `next.js` `react` `tailwind` |
-| ◼ | **[yt-media-converter](https://github.com/ztxv/yt-media-converter)** · [demo](DEMO_URL_YT) | local youtube → mp3/mp4 converter with live progress and a cross-platform launcher | `typescript` `next.js` `fastapi` `ffmpeg` |
-| ◼ | **[link-preview](https://github.com/ztxv/link-preview)** · [demo](DEMO_URL_LINK_PREVIEW) | paste a url and see how its preview looks in imessage, discord, x, slack, and whatsapp, plus what to fix | `typescript` |
-| ◼ | **[cloudpilled](https://github.com/ztxv/CloudPilled-v3)** · [demo](DEMO_URL_CLOUDPILLED) | study app for aws cloud practitioner (clf-c02) with lessons, practice questions, and timed mock exams | `typescript` |
+| ◼ | **[better-x](https://github.com/ztxv/better-x)** · [demo](https://better-x-extension.vercel.app/) | local-first chrome extension that saves posts from x into a searchable library with collections, tags, and 76 customization settings | `typescript` `react` `wxt` `indexeddb` `vitest` |
+| ◼ | **[usd-to-sol](https://github.com/ztxv/usd-to-sol-converter-extension)** · [demo](https://solify-extension.vercel.app/) | converts visible usd prices on any page into sol without breaking the page's markup | `javascript` `chrome mv3` |
+| ◼ | **[coursecue](https://github.com/ztxv/CourseCue)** · [demo](https://course-cue.vercel.app/) | turns syllabi into one course dashboard and flags deadlines that land on the same day | `typescript` `next.js` `react` `tailwind` |
+| ◼ | **[yt-media-converter](https://github.com/ztxv/yt-media-converter)** · [demo](https://yt-media-converter.vercel.app/) | local youtube → mp3/mp4 converter with live progress and a cross-platform launcher | `typescript` `next.js` `fastapi` `ffmpeg` |
+| ◼ | **[link-preview](https://github.com/ztxv/link-preview)** · [demo](https://link-preview-plum.vercel.app/) | paste a url and see how its preview looks in imessage, discord, x, slack, and whatsapp, plus what to fix | `typescript` |
+| ◼ | **[cloudpilled](https://github.com/ztxv/CloudPilled-v3)** · [demo](https://cloud-pilled.vercel.app/) | study app for aws cloud practitioner (clf-c02) with lessons, practice questions, and timed mock exams | `typescript` |
 
 ### `/stack`
 
