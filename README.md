@@ -8,12 +8,16 @@ yaseen // ztxv
 
 ~ $ cat status.txt
 cybersecurity student @ george mason university   (b.a.s., 2028)
+a.a.s. cybersecurity @ northern virginia cc       (2025)
 comptia security+                                 (sy0-701)
 northern virginia
 
 ~ $ cat philosophy.txt
-i start from a problem i actually have, design the thing myself,
-then direct ai coding agents to build it, and test and debug it until it meets my standard.
+every build starts with a problem i actually have.
+i design it, code it alongside ai assistants, and direct coding agents on the heavy lifting.
+when something breaks, i'm in the files fixing it myself.
+nothing ships until it's tested, debugged, and up to my standard,
+and secure by default: local-first data, validated input, no secrets in the repo.
 ```
 
 ### `/builds`
@@ -38,8 +42,9 @@ secure   wireshark · networkminer · autopsy · kali linux
 
 ### `/now`
 
-- shipping custom themes for **better-x**
+- maintaining **better-x**
 - finishing my b.a.s. in cybersecurity at george mason
 - open to **summer 2027 internships** in cybersecurity, it, and software
+- learning how to fish
 
 <p align="center"><sub><code>prompt philosophist.</code></sub></p>
