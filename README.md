@@ -4,7 +4,7 @@
 
 ```console
 ~ $ whoami
-yaseen // ztxv // Z
+yaseen // ztxv // z
 
 ~ $ cat status.txt
 cybersecurity student @ george mason university   (b.a.s., 2028)
