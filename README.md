@@ -24,6 +24,7 @@ and secure by default: local-first data, validated input, no secrets in the repo
 
 | | project | what it does | stack |
 |:--:|:--|:--|:--|
+| ◼ | **[wapt](https://github.com/ztxv/WAPT)** | local security scanner for web apps you own. shows the evidence for every problem and explains each fix in plain english | `python` `fastapi` `react` `typescript` |
 | ◼ | **[better-x](https://github.com/ztxv/better-x)** · [demo](https://better-x-extension.vercel.app/) | local-first chrome extension that saves posts from x into a searchable library with collections, tags, and 76 customization settings | `typescript` `react` `wxt` `indexeddb` `vitest` |
 | ◼ | **[usd-to-sol](https://github.com/ztxv/usd-to-sol-converter-extension)** · [demo](https://solify-extension.vercel.app/) | converts visible usd prices on any page into sol without breaking the page's markup | `javascript` `chrome mv3` |
 | ◼ | **[coursecue](https://github.com/ztxv/CourseCue)** · [demo](https://course-cue.vercel.app/) | turns syllabi into one course dashboard and flags deadlines that land on the same day | `typescript` `next.js` `react` `tailwind` |
