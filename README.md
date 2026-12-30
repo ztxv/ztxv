@@ -43,7 +43,7 @@ secure   wireshark · networkminer · autopsy · kali linux
 
 ### `/now`
 
-- maintaining **better-x**
+- maintaining **better-x** and **solify**
 - finishing my b.a.s. in cybersecurity at george mason
 - open to **summer 2027 internships** in cybersecurity, it, and software
 - learning how to fish
