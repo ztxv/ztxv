@@ -4,10 +4,10 @@
 
 ```console
 ~ $ whoami
-yaseen // ztxv // z
+ ztxv // z
 
 ~ $ cat status.txt
-cybersecurity student @ george mason university   (b.a.s., 2028)
+cybersecurity student @ george mason university   (b.a.s., 2027)
 a.a.s. cybersecurity @ northern virginia cc       (2025)
 comptia security+                                 (sy0-701)
 northern virginia
