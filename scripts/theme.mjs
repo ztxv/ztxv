@@ -17,11 +17,9 @@ const face = (family, file, weight) =>
   `@font-face{font-family:"${family}";font-weight:${weight};src:url(data:font/woff2;base64,${font(file)}) format("woff2")}`
 
 export const textFont = face('ztxv text', 'text', '400 700')
-export const displayFont = face('ztxv display', 'display', '800')
 
 export const baseCss = `
   text{font-family:"ztxv text",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
-  .display{font-family:"ztxv display",ui-monospace,Menlo,Consolas,monospace;font-weight:800}
 `
 
 // Width of one character in the text font, as a fraction of its size.

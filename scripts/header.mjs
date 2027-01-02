@@ -1,6 +1,6 @@
 // Draws assets/header.svg. Edit the words below, then run: node scripts/header.mjs
 import { writeFileSync } from 'node:fs'
-import { baseCss, backdrop, CHAR, displayFont, esc, ink, textFont } from './theme.mjs'
+import { baseCss, backdrop, CHAR, esc, ink, textFont } from './theme.mjs'
 
 const role = 'cybersecurity student'
 const tagline = 'prompt philosophist. learning to fish.'
@@ -77,10 +77,42 @@ const ticks = Array.from({ length: 60 }, (_, i) => {
 }).join('')
 const almond = `M${eye.x - 50} ${eye.y}Q${eye.x} ${eye.y - 50} ${eye.x + 50} ${eye.y}Q${eye.x} ${eye.y + 50} ${eye.x - 50} ${eye.y}Z`
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="hey, i'm ztxv. ${esc(role)}. ${esc(tagline)}">
+// "ztxv" as outlines (Martian Mono, widest and heaviest cut), baseline at 0.
+const wordmark = 'M19.5 -115.3H120V-62.5L47.2 -32.7V-29H120V0H19.5V-52.8L92.3 -82.6V-86.3H19.5ZM200.3 -145.1V-115.3H253.9V-85.6H200.3V-42.8Q200.3 -34.6 203.4 -30.3Q206.5 -26 212.6 -26Q219.1 -26 222.8 -30.7Q226.5 -35.3 229 -46.5H258.7Q257.4 -22.3 245.3 -9.3Q233.2 3.7 212.2 3.7Q190.5 3.7 178.7 -8.4Q166.8 -20.5 166.8 -42.8V-85.6H144.5V-115.3H166.8V-145.1ZM273.4 0 304.3 -55.4 271.2 -115.3H307.3L328.7 -76.6L330.9 -70.3H334.6L336.8 -76.6L358.6 -115.3H392.8L359.7 -56.7L390.6 0H353.8L335.2 -34.2L333.1 -40.5H329.4L327.4 -34.2L308.4 0ZM400.8 -115.3H434.7L462.2 -21.2H466.1L493.6 -115.3H525.5L491.2 0H435.1Z'
+const mark = { x: 56, y: 304 }
+
+// Code rain. Each column repeats every LOOP rows, so the fall never jumps.
+// A seeded random keeps the file identical between runs.
+const LOOP = 26
+const rowH = 13
+const colW = 9
+let seed = 7
+const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+const glyphs = '0123456789abcdefxzvt<>{}[]()$#*+=/|:;%&!?'
+const rows = Math.ceil(330 / rowH)
+const rain = Array.from({ length: 61 }, (_, c) => {
+  const x = 52 + c * colW
+  const head = Math.floor(rand() * LOOP)
+  const chars = Array.from({ length: LOOP }, () => glyphs[Math.floor(rand() * glyphs.length)])
+  // Brightest at the head of the drop, fading up the trail behind it.
+  const shade = (r) => [1, 0.8, 0.55, 0.35, 0.2][Math.min(4, Math.floor(((head - r + LOOP) % LOOP) / 4))]
+  let out = ''
+  for (let r = 0, prev; r < LOOP + rows; r++) {
+    const o = shade(r % LOOP)
+    if (o !== prev) out += `${r ? '</tspan>' : ''}<tspan fill-opacity="${o}">`
+    out += esc(chars[r % LOOP])
+    prev = o
+  }
+  const n = LOOP + rows
+  const xs = Array(n).fill(x).join(' ')
+  const ys = Array.from({ length: n }, (_, r) => (r + 1) * rowH).join(' ')
+  const dur = (LOOP * (0.07 + rand() * 0.09)).toFixed(2)
+  return `<text class="rain" style="animation-duration:${dur}s;animation-timing-function:steps(${LOOP})" x="${xs}" y="${ys}" font-size="13" font-weight="700">${out}</tspan></text>`
+}).join('')
+
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="ztxv. ${esc(role)}. ${esc(tagline)}">
 <style>
   ${textFont}
-  ${displayFont}
   ${baseCss}
   .type{transform:scaleX(1);transform-origin:${codeX}px 0;animation-name:type;animation-fill-mode:backwards}
   @keyframes type{from{transform:scaleX(0)}}
@@ -88,28 +120,29 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
   .caret{animation:blink 1.1s ${total.toFixed(2)}s infinite steps(1)}
   .pupil{animation:watch ${total.toFixed(2)}s .0s ease-out backwards}
   .lids{transform-origin:${eye.x}px ${eye.y}px;animation:lids 7s ${(total + 1).toFixed(2)}s infinite}
-  .glitch{animation:glitch 9s infinite steps(1)}
+  .rain{animation:rain linear infinite}
+  @keyframes rain{from{transform:translateY(-${LOOP * rowH}px)}to{transform:translateY(0)}}
   @keyframes cursor{0%{transform:translate(0,0);animation-timing-function:step-end}${cursorFrames.join('')}100%{transform:${rest}}}
   @keyframes watch{${pupilFrames.join('')}100%{transform:translate(0,0)}}
   @keyframes blink{50%,100%{opacity:0}}
   @keyframes lids{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.06)}}
-  @keyframes glitch{0%,91%,100%{transform:translate(0,0)}92%{transform:translate(-5px,1px)}93%{transform:translate(4px,-1px)}94%{transform:translate(0,0)}96%{transform:translate(3px,0)}97%{transform:translate(0,0)}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 ${backdrop(W, H, 16)}
 <defs>
   <filter id="glow" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="7" result="b"/><feComponentTransfer in="b" result="s"><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="word"><path d="${wordmark}" transform="translate(${mark.x} ${mark.y})"/></clipPath>
+  <linearGradient id="fadeY" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#fff"/><stop offset=".62" stop-color="#fff"/><stop offset=".72" stop-color="#000"/></linearGradient>
+  <mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="1" y="1" width="${win.x - 20}" height="${H - 2}" fill="url(#fadeY)"/></mask>
   <clipPath id="iris"><path d="${almond}"/></clipPath>
   ${lines.filter((l) => l.n).map((l) => `<clipPath id="l${l.i}"><rect class="type" style="animation-duration:${l.dur.toFixed(2)}s;animation-delay:${l.at.toFixed(2)}s;animation-timing-function:steps(${l.n})" x="${codeX}" y="${codeY + l.i * lead - 18}" width="${(l.n * cw + 1).toFixed(1)}" height="${lead}"/></clipPath>`).join('\n  ')}
 </defs>
 
 <text x="74" y="112" font-size="21" fill="${ink.muted}">~ $ <tspan fill="${ink.text}">whoami</tspan></text>
-<text class="display" x="68" y="206" font-size="80" letter-spacing="-5" fill="${ink.white}">hey,</text>
-<text class="display" x="68" y="298" font-size="80" letter-spacing="-5" fill="${ink.white}">i'm</text>
-<g class="glitch">
-  <text class="display" x="290" y="303" font-size="80" letter-spacing="-5" fill="none" stroke="#fff" opacity=".28">ztxv</text>
-  <text class="display" x="285" y="298" font-size="80" letter-spacing="-5" fill="${ink.white}" filter="url(#glow)">ztxv</text>
-</g>
+<g fill="${ink.white}" opacity=".14" mask="url(#fade)">${rain}</g>
+<path d="${wordmark}" transform="translate(${mark.x} ${mark.y})" fill="#22272e"/>
+<g clip-path="url(#word)"><g fill="${ink.white}">${rain}</g></g>
+<path d="${wordmark}" transform="translate(${mark.x} ${mark.y})" fill="none" stroke="${ink.white}" stroke-width="2.5" filter="url(#glow)"/>
 <text x="74" y="364" font-size="25" fill="${ink.text}">${esc(role)}</text>
 <text x="74" y="400" font-size="17" fill="${ink.muted}">${esc(tagline)}</text>
 

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/header.svg" alt="hey, i'm ztxv. cybersecurity student, prompt philosophist, learning to fish." width="100%">
+  <img src="./assets/header.svg" alt="ztxv. cybersecurity student, prompt philosophist, learning to fish." width="100%">
 </p>
 
 [![better-x](https://img.shields.io/badge/better--x-21262d?style=for-the-badge&logo=googlechrome&logoColor=f2f2f2)](https://github.com/ztxv/better-x)
