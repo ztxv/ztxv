@@ -1,0 +1,36 @@
+name: refresh stats cards
+
+on:
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/stats.mjs', 'scripts/theme.mjs', '.github/workflows/stats.yml']
+
+permissions:
+  contents: write
+
+concurrency: stats
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/stats.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: commit if anything changed
+        run: |
+          git add assets/stats.svg assets/languages.svg
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'refresh stats cards'
+          git pull --rebase
+          git push
