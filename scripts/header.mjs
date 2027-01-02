@@ -78,50 +78,41 @@ const ticks = Array.from({ length: 60 }, (_, i) => {
 const almond = `M${eye.x - 50} ${eye.y}Q${eye.x} ${eye.y - 50} ${eye.x + 50} ${eye.y}Q${eye.x} ${eye.y + 50} ${eye.x - 50} ${eye.y}Z`
 
 // "ztxv" as outlines (Martian Mono, wide), baseline at 0.
-const wordmark = 'M0 -98.5H80.1V-66.1L11.4 -19.2V-17.4H80.1V0H0V-32.5L68.7 -79.4V-81.1H0ZM147.7 -124.2V-98.5H195.9V-81.1H147.7V-33Q147.7 -24.1 151.8 -19.5Q155.9 -14.8 163.9 -14.8Q171.6 -14.8 176.2 -19.8Q180.7 -24.7 182.8 -34.7H199.4Q198.4 -16.7 189 -7Q179.6 2.7 163.2 2.7Q146.8 2.7 138 -6.7Q129.1 -16 129.1 -33V-81.1H105.4V-98.5H129.1V-124.2ZM219.4 0 250.9 -46.8 217.4 -98.5H239.6L263.9 -61L265.7 -56.2H267.4L269.2 -61L294.7 -98.5H315.3L281.6 -48.5L313.3 0H290.9L268.5 -33.9L266.7 -38.7H265L263.2 -33.9L240.5 0ZM329.3 -98.5H349.4L379.3 -16H381.1L410.8 -98.5H429.8L394 0H365.1Z'
-const mark = { x: 74, y: 280, top: -124.2 }
+const wordmark = 'M0 -109.7H92.2V-67L19.1 -25.9V-23.3H92.2V0H0V-42.8L73.1 -83.8V-86.5H0ZM169.5 -138.2V-109.7H221.9V-86.1H169.5V-38.6Q169.5 -29.7 173.3 -25Q177.1 -20.4 184.5 -20.4Q192 -20.4 196.4 -25.4Q200.7 -30.4 203.1 -41.3H226.1Q225 -19.8 214 -8.3Q203 3.2 184 3.2Q164.6 3.2 154.1 -7.7Q143.6 -18.6 143.6 -38.6V-86.1H119.6V-109.7H143.6V-138.2ZM246 0 278.4 -52.4 243.8 -109.7H273L296.9 -70.3L299 -64.6H301.7L303.7 -70.3L328.5 -109.7H356L321.3 -54L353.8 0H324.1L302.6 -35.3L300.6 -41H297.9L296 -35.3L274.1 0ZM369.3 -109.7H396.3L426.3 -18.9H429L458.9 -109.7H484.3L447.9 0H405.7Z'
+const mark = { x: 74, y: 282, w: 484, top: -138 }
 
-// Where a character fits fully inside the letters, so none get cut at an edge.
-const cells = [
-  '                      ##',
-  '                      ##',
-  '                      ##',
-  '#############     ##############     ###         ##     ##           ##',
-  '           ##         ###             ###       ##      ###         ##',
-  '           ##         ##               ###     ##        ##        ###',
-  '         ###          ##                ###   ##         ###       ##',
-  '       ###            ##                 ### ##           ##      ###',
-  '     ###              ##                  #####           ###     ##',
-  '  ####                ##                  ## ##            ##    ###',
-  '####                  ##       ##       ###   ##           ###   ##',
-  '##                    ###     ##       ###     ##           ### ###',
-  '#############          #### ####      ###       ##           #####',
-  '                         ####',
-  '',
-]
-const cellW = 6
-const cellH = 9
-
-// The characters stay put. A dark wave falls through them, at a few different
-// speeds and offsets so neighbouring columns never move together.
-let seed = 11
+// Code rain, seen only through the letters. Each column repeats every LOOP
+// rows, so the fall never jumps. A seeded random keeps the file identical
+// between runs.
+const LOOP = 22
+const colW = 5.6
+const rowH = 7.8
+let seed = 7
 const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647
-const glyphs = '0123456789abcdefxzvt<>{}[]()$#*+=/|:;%&!?'
-const WAVES = 14
-const waves = Array.from({ length: WAVES }, (_, i) => {
-  const length = 120 + rand() * 90
-  const offset = rand() * length
-  return `<linearGradient id="w${i}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${length.toFixed(0)}" spreadMethod="repeat"><stop offset="0" stop-color="#07090b" stop-opacity=".06"/><stop offset=".85" stop-color="#07090b" stop-opacity=".62"/><stop offset="1" stop-color="#07090b" stop-opacity=".06"/><animateTransform attributeName="gradientTransform" type="translate" from="0 ${offset.toFixed(0)}" to="0 ${(offset + length).toFixed(0)}" dur="${(3.5 + rand() * 3).toFixed(1)}s" repeatCount="indefinite"/></linearGradient>`
-}).join('\n  ')
-const columns = Math.max(...cells.map((r) => r.length))
-const rain = Array.from({ length: columns }, (_, c) => {
-  const rows = cells.flatMap((r, i) => (r[c] === '#' ? [i] : []))
-  if (!rows.length) return ''
-  const x = (mark.x + (c + 0.5) * cellW).toFixed(0)
-  const at = (r) => (mark.y + mark.top + (r + 0.84) * cellH).toFixed(1)
-  const chars = rows.map(() => glyphs[Math.floor(rand() * glyphs.length)]).join('')
-  return `<text fill="url(#w${Math.floor(rand() * WAVES)})" x="${rows.map(() => x).join(' ')}" y="${rows.map(at).join(' ')}">${esc(chars)}</text>`
+const glyphs = '0123456789ABCDEF0123456789XZVT<>{}[]$#*+=/%&?'
+const rows = LOOP + Math.ceil((4 - mark.top) / rowH) + 1
+const columns = Array.from({ length: Math.ceil(mark.w / colW) }, (_, c) => {
+  const head = Math.floor(rand() * LOOP)
+  const chars = Array.from({ length: LOOP }, () => glyphs[Math.floor(rand() * glyphs.length)])
+  const x = ((c + 0.5) * colW).toFixed(1)
+  return {
+    chars: Array.from({ length: rows }, (_, r) => chars[r % LOOP]),
+    // Brightest at the head of the drop, fading up the trail behind it.
+    shade: (r) => [1, 0.85, 0.6, 0.42, 0.3, 0.22][Math.min(5, Math.floor(((head - r + LOOP * 2) % LOOP) / 3))],
+    attrs: `class="rain" style="animation-duration:${(LOOP * (0.07 + rand() * 0.07)).toFixed(2)}s" x="${Array(rows).fill(x).join(' ')}" y="${Array.from({ length: rows }, (_, r) => (mark.top + (r + 0.9) * rowH).toFixed(1)).join(' ')}"`,
+  }
+})
+const drops = columns.map(({ chars, shade, attrs }) => {
+  const runs = []
+  chars.forEach((ch, r) => {
+    const o = shade(r)
+    if (runs.at(-1)?.o === o) runs.at(-1).text += ch
+    else runs.push({ o, text: ch })
+  })
+  return `<text ${attrs}>${runs.map((run) => `<tspan fill-opacity="${run.o}">${esc(run.text)}</tspan>`).join('')}</text>`
 }).join('')
+// The same rain at full brightness, shown only along the edge of each letter.
+const edge = columns.map(({ chars, attrs }) => `<text ${attrs}>${esc(chars.join(''))}</text>`).join('')
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="ztxv. ${esc(role)}. ${esc(tagline)}">
 <style>
@@ -132,24 +123,30 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
   .cursor{transform:${rest};animation:cursor ${total.toFixed(2)}s backwards}
   .caret{animation:blink 1.1s ${total.toFixed(2)}s infinite steps(1)}
   .pupil{animation:watch ${total.toFixed(2)}s .0s ease-out backwards}
+  .rain{animation:rain linear infinite;animation-timing-function:steps(${LOOP})}
+  @keyframes rain{from{transform:translateY(${(-LOOP * rowH).toFixed(1)}px)}to{transform:translateY(0)}}
   .lids{transform-origin:${eye.x}px ${eye.y}px;animation:lids 7s ${(total + 1).toFixed(2)}s infinite}
   @keyframes cursor{0%{transform:translate(0,0);animation-timing-function:step-end}${cursorFrames.join('')}100%{transform:${rest}}}
   @keyframes watch{${pupilFrames.join('')}100%{transform:translate(0,0)}}
   @keyframes blink{50%,100%{opacity:0}}
   @keyframes lids{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.06)}}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important}.rain text{fill:#07090b;fill-opacity:.3}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 ${backdrop(W, H, 16)}
 <defs>
-  <linearGradient id="frost" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ink.white}" stop-opacity=".92"/><stop offset="1" stop-color="${ink.white}" stop-opacity=".42"/></linearGradient>
-  ${waves}
+  <clipPath id="word"><path d="${wordmark}"/></clipPath>
+  <filter id="soft" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>
+  <mask id="rim" maskUnits="userSpaceOnUse" x="-10" y="${mark.top - 10}" width="${mark.w + 20}" height="${24 - mark.top}"><path d="${wordmark}" fill="none" stroke="#fff" stroke-width="7" filter="url(#soft)"/></mask>
   <clipPath id="iris"><path d="${almond}"/></clipPath>
   ${lines.filter((l) => l.n).map((l) => `<clipPath id="l${l.i}"><rect class="type" style="animation-duration:${l.dur.toFixed(2)}s;animation-delay:${l.at.toFixed(2)}s;animation-timing-function:steps(${l.n})" x="${codeX}" y="${codeY + l.i * lead - 18}" width="${(l.n * cw + 1).toFixed(1)}" height="${lead}"/></clipPath>`).join('\n  ')}
 </defs>
 
 <text x="74" y="120" font-size="21" fill="${ink.muted}">~ $ <tspan fill="${ink.text}">whoami</tspan></text>
-<path d="${wordmark}" transform="translate(${mark.x} ${mark.y})" fill="url(#frost)"/>
-<g class="rain" font-size="9" font-weight="700" text-anchor="middle">${rain}</g>
+<g transform="translate(${mark.x} ${mark.y})" clip-path="url(#word)" fill="${ink.white}" font-size="9" font-weight="700" text-anchor="middle">
+  <path d="${wordmark}" fill-opacity=".07"/>
+  <g>${drops}</g>
+  <g mask="url(#rim)"><path d="${wordmark}" fill-opacity=".22"/>${edge}</g>
+</g>
 <text x="74" y="338" font-size="25" fill="${ink.text}">${esc(role)}</text>
 <text x="74" y="374" font-size="17" fill="${ink.muted}">${esc(tagline)}</text>
 
