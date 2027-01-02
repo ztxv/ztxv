@@ -60,7 +60,11 @@ export function languagesCard(languages) {
     return card('most used languages, waiting for first sync', `${title}<text x="30" y="88" font-size="17" fill="${ink.muted}">waiting for first sync</text>`)
   }
   const total = languages.reduce((sum, l) => sum + l.size, 0)
-  const top = languages.slice(0, 6).map((l) => ({ name: l.name, share: l.size / total }))
+  // Anything under half a percent is noise, not a language you use.
+  const top = languages
+    .map((l) => ({ name: l.name, share: l.size / total }))
+    .filter((l) => l.share >= 0.005)
+    .slice(0, 6)
   const x = 190
   const full = 270
   const scale = full / top[0].share
